@@ -1,0 +1,129 @@
+@model FoodOnline.Models.CartIndexViewModel
+
+@{
+    ViewData["Title"] = "Cart";
+}
+
+<!-- Checkout Steps Tracker -->
+<div class="row justify-content-center mb-5">
+    <div class="col-lg-9">
+        <div class="checkout-steps">
+            <div class="step-item active">
+                <div class="step-bubble">1</div>
+                <div class="step-label">Shopping Cart</div>
+            </div>
+            <div class="step-item">
+                <div class="step-bubble">2</div>
+                <div class="step-label">Delivery Details</div>
+            </div>
+            <div class="step-item">
+                <div class="step-bubble">3</div>
+                <div class="step-label">Order Confirmed</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Title Section -->
+<div class="d-flex justify-content-between align-items-end gap-3 mb-4">
+    <div>
+        <p class="page-eyebrow mb-1">Your Order</p>
+        <h1 class="h2 fw-bold mb-0">Shopping Cart</h1>
+    </div>
+    @if (Model.Items.Count > 0)
+    {
+        <a class="btn btn-dark btn-sm px-3" asp-action="Checkout">Checkout &rarr;</a>
+    }
+</div>
+
+@if (Model.Items.Count == 0)
+{
+    <div class="empty-state p-5 rounded-5 text-center">
+        <span class="fs-1 d-block mb-3">🛒</span>
+        <h2 class="h4 fw-bold">Your cart is empty</h2>
+        <p class="mb-4 text-muted">Browse the menu and add something delicious to get started.</p>
+        <a class="btn btn-primary btn-lg" asp-controller="Menu" asp-action="Index">Browse Menu</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        <!-- Cart Items list -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm overflow-hidden p-3">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="border-0">Item</th>
+                                <th class="border-0">Price</th>
+                                <th class="border-0" style="width:160px;">Quantity</th>
+                                <th class="border-0">Total</th>
+                                <th class="border-0"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr>
+                                    <td class="border-top border-bottom border-0 py-3">
+                                        <div class="fw-bold text-dark">@item.Name</div>
+                                        <div class="text-uppercase text-primary small fw-semibold" style="font-size: 0.75rem;">@item.Category</div>
+                                    </td>
+                                    <td class="py-3">Rs @item.UnitPrice.ToString("0.00")</td>
+                                    <td class="py-3">
+                                        <form asp-action="Update" method="post" class="d-flex gap-2 align-items-center">
+                                            <input type="hidden" name="id" value="@item.MenuItemId" />
+                                            <input class="form-control form-control-sm text-center" type="number" min="1" name="quantity" value="@item.Quantity" style="width: 60px;" />
+                                            <button type="submit" class="btn btn-outline-dark btn-sm py-1 px-2" style="font-size: 0.8rem;">Save</button>
+                                        </form>
+                                    </td>
+                                    <td class="py-3 fw-bold text-dark">Rs @item.LineTotal.ToString("0.00")</td>
+                                    <td class="py-3 text-end">
+                                        <form asp-action="Remove" method="post">
+                                            <input type="hidden" name="id" value="@item.MenuItemId" />
+                                            <button type="submit" class="btn btn-link text-danger p-0 small text-decoration-none fw-semibold">Remove</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cart Summary -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4">
+                <h2 class="h5 fw-bold mb-4">Payment Summary</h2>
+                
+                <div class="d-flex justify-content-between mb-3 text-muted">
+                    <span>Subtotal</span>
+                    <span class="text-dark">Rs @Model.Subtotal.ToString("0.00")</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3 text-muted">
+                    <span>Delivery Fee</span>
+                    <span class="text-dark text-success fw-semibold">Rs @Model.DeliveryFee.ToString("0.00")</span>
+                </div>
+                
+                <hr class="my-3" style="border-top: 1px solid var(--border-color);" />
+                
+                <div class="d-flex justify-content-between align-items-center fw-bold fs-5 mb-4">
+                    <span class="text-dark">Total</span>
+                    <span style="color: var(--primary); font-weight: 700;">Rs @Model.Total.ToString("0.00")</span>
+                </div>
+                
+                <a class="btn btn-primary btn-lg w-100 py-3 d-flex align-items-center justify-content-center gap-2" asp-action="Checkout">
+                    Proceed to checkout <span>&rarr;</span>
+                </a>
+                
+                <div class="text-center mt-3">
+                    <a asp-controller="Menu" asp-action="Index" class="small text-muted text-decoration-none fw-semibold hover-primary">
+                        &larr; Add more items
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}

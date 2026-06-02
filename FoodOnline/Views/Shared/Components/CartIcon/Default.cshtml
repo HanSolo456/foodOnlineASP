@@ -1,0 +1,21 @@
+@model int
+
+<a class="nav-link cart-icon-link" asp-controller="Cart" asp-action="Index" id="navbar-cart-btn" title="View cart">
+    <span class="cart-icon-wrap">
+        <!-- Shopping cart SVG (Amazon-style) -->
+        <svg class="cart-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-label="Shopping cart" role="img">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+
+        @if (Model > 0)
+        {
+            <span class="cart-badge" id="cart-badge-count">@(Model > 99 ? "99+" : Model.ToString())</span>
+        }
+    </span>
+    <span class="cart-icon-label">Cart</span>
+</a>

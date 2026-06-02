@@ -1,0 +1,151 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  HERO SECTION                                          -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="hero-panel text-white mb-5">
+    <div class="row align-items-center g-4 g-lg-5">
+        <!-- Left: copy + search + pills -->
+        <div class="col-lg-7">
+            <span class="hero-eyebrow">🔥 Fresh meals, delivered fast</span>
+
+            <h1 class="hero-title mt-3 mb-3">
+                Order food online,<br />delivered right to your door.
+            </h1>
+
+            <p class="hero-sub mb-4">
+                Browse our curated menu of gourmet dishes, customize your order,
+                and experience frictionless checkout in just a few taps.
+            </p>
+
+            <!-- Inline search bar -->
+            <form asp-controller="Menu" asp-action="Index" method="get" class="hero-search mb-4">
+                <span class="hero-search__icon">🔍</span>
+                <input type="text" name="searchTerm"
+                       class="hero-search__input"
+                       placeholder="Search pizzas, burgers, pasta…" />
+                <button type="submit" class="hero-search__btn">Search</button>
+            </form>
+
+            <!-- Quick category pills -->
+            <div class="hero-pills">
+                <span class="hero-pills__label">Popular:</span>
+                <a href="@Url.Action("Index", "Menu", new { category = "Pizza" })"   class="hero-pill">🍕 Pizza</a>
+                <a href="@Url.Action("Index", "Menu", new { category = "Burgers" })" class="hero-pill">🍔 Burgers</a>
+                <a href="@Url.Action("Index", "Menu", new { category = "Bowls" })"   class="hero-pill">🥗 Bowls</a>
+                <a href="@Url.Action("Index", "Menu", new { category = "Drinks" })"  class="hero-pill">🥤 Drinks</a>
+            </div>
+        </div>
+
+        <!-- Right: floating feature card (hidden on small screens) -->
+        <div class="col-lg-5 d-none d-lg-block">
+            <div class="hero-feature-card floating-element">
+                <div class="hero-feature-item">
+                    <div class="hero-feature-icon" style="background: rgba(255,95,56,0.12);">🍕</div>
+                    <div>
+                        <p class="hero-feature-title">Seeded Food Menu</p>
+                        <p class="hero-feature-sub">High-quality ingredients</p>
+                    </div>
+                </div>
+                <div class="hero-feature-item">
+                    <div class="hero-feature-icon" style="background: rgba(16,185,129,0.12);">💳</div>
+                    <div>
+                        <p class="hero-feature-title">Mock Payments</p>
+                        <p class="hero-feature-sub">Frictionless checkout</p>
+                    </div>
+                </div>
+                <div class="hero-feature-item">
+                    <div class="hero-feature-icon" style="background: rgba(99,102,241,0.12);">📍</div>
+                    <div>
+                        <p class="hero-feature-title">Saved Addresses</p>
+                        <p class="hero-feature-sub">One-click checkout</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  HOW IT WORKS                                          -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="text-center mb-5">
+    <span class="eyebrow">How it works</span>
+    <h2 class="section-title mt-3 mb-5">Simple steps to deliciousness</h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="step-card">
+                <div class="step-card__icon">🍽️</div>
+                <h3 class="step-card__heading">1. Choose Your Dish</h3>
+                <p class="step-card__body">Explore our curated selections of chef-prepared items made fresh to order.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="step-card">
+                <div class="step-card__icon">🛒</div>
+                <h3 class="step-card__heading">2. Add &amp; Customize</h3>
+                <p class="step-card__body">Easily configure your cart and update quantities with a tap of a button.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="step-card">
+                <div class="step-card__icon">🚀</div>
+                <h3 class="step-card__heading">3. Swift Delivery</h3>
+                <p class="step-card__body">Sit back and relax as our delivery crew brings warm meals straight to your door.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  TESTIMONIALS                                          -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="testimonial-section mb-5">
+    <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-5">
+            <span class="eyebrow">Happy customers</span>
+            <h2 class="section-title mt-3 mb-3">
+                Loved by thousands<br />of happy foodies
+            </h2>
+            <p class="text-muted mb-4">
+                Don't take our word for it. Here is what our customers say about the speed, quality, and freshness of our meals.
+            </p>
+            <a class="btn btn-dark btn-lg" asp-controller="Menu" asp-action="Index">
+                Order Your Meal Now &rarr;
+            </a>
+        </div>
+        <div class="col-lg-7">
+            <div class="testimonial-card mb-3">
+                <div class="testimonial-card__stars">★★★★★</div>
+                <p class="testimonial-card__quote">
+                    "The pizza arrived piping hot, and the crust was perfectly crispy.
+                    FoodOnline makes it incredibly easy to order dinner when I'm working late."
+                </p>
+                <div class="testimonial-card__author">
+                    <div class="testimonial-card__avatar">SJ</div>
+                    <div>
+                        <strong>Sarah Jenkins</strong>
+                        <span class="testimonial-card__role">Verified Foodie</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-card__stars">★★★★★</div>
+                <p class="testimonial-card__quote">
+                    "Awesome selection of burgers and drinks! The checkout took less than
+                    a minute since my home address was already saved in my profile."
+                </p>
+                <div class="testimonial-card__author">
+                    <div class="testimonial-card__avatar">DM</div>
+                    <div>
+                        <strong>David Miller</strong>
+                        <span class="testimonial-card__role">Verified Foodie</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,154 @@
+@model FoodOnline.Models.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<!-- Checkout Steps Tracker -->
+<div class="row justify-content-center mb-5">
+    <div class="col-lg-9">
+        <div class="checkout-steps">
+            <div class="step-item completed">
+                <div class="step-bubble">1</div>
+                <div class="step-label">Shopping Cart</div>
+            </div>
+            <div class="step-item active">
+                <div class="step-bubble">2</div>
+                <div class="step-label">Delivery Details</div>
+            </div>
+            <div class="step-item">
+                <div class="step-bubble">3</div>
+                <div class="step-label">Order Confirmed</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Left Column: Delivery Form -->
+    <div class="col-lg-7">
+        <div class="mb-4">
+            <p class="page-eyebrow mb-1">Details</p>
+            <h1 class="h2 fw-bold mb-0">Confirm delivery address</h1>
+        </div>
+
+        <form asp-action="Checkout" method="post" class="card border-0 shadow-sm p-4">
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All" class="alert alert-danger border-0 rounded-4 shadow-sm mb-4 small p-3">
+                    <span class="fw-bold d-block mb-1">⚠️ Please correct the errors:</span>
+                </div>
+            }
+
+            @if (Model.SavedAddresses.Count > 0)
+            {
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-dark">Use a saved address</label>
+                    <select asp-for="SelectedAddressId" class="form-select">
+                        <option value="">+ Enter a new address</option>
+                        @foreach (var address in Model.SavedAddresses)
+                        {
+                            <option value="@address.Id">@address.Label - @address.RecipientName, @address.City</option>
+                        }
+                    </select>
+                </div>
+                
+                <div class="text-center my-3 text-muted separator position-relative">
+                    <span class="bg-white px-3 position-relative z-1 small fw-semibold">OR ENTER NEW ADDRESS</span>
+                    <hr class="position-absolute top-50 start-0 w-100 m-0 z-0" style="border-top: 1px solid var(--border-color);" />
+                </div>
+            }
+
+            <h3 class="h6 fw-bold mb-3 text-dark text-uppercase" style="letter-spacing: 0.5px;">Address Information</h3>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="NewAddress.Label" class="form-label small fw-semibold text-muted">Address Name</label>
+                    <input asp-for="NewAddress.Label" class="form-control" placeholder="e.g. Home, Office" />
+                    <span asp-validation-for="NewAddress.Label" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="NewAddress.RecipientName" class="form-label small fw-semibold text-muted">Recipient Name</label>
+                    <input asp-for="NewAddress.RecipientName" class="form-control" placeholder="e.g. John Doe" />
+                    <span asp-validation-for="NewAddress.RecipientName" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="NewAddress.Line1" class="form-label small fw-semibold text-muted">Street Address</label>
+                    <input asp-for="NewAddress.Line1" class="form-control" placeholder="Apartment, suite, unit, building, street" />
+                    <span asp-validation-for="NewAddress.Line1" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="NewAddress.Line2" class="form-label small fw-semibold text-muted">Street Address Line 2 (Optional)</label>
+                    <input asp-for="NewAddress.Line2" class="form-control" placeholder="Floor, room, etc." />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="NewAddress.City" class="form-label small fw-semibold text-muted">City</label>
+                    <input asp-for="NewAddress.City" class="form-control" />
+                    <span asp-validation-for="NewAddress.City" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="NewAddress.State" class="form-label small fw-semibold text-muted">State</label>
+                    <input asp-for="NewAddress.State" class="form-control" />
+                    <span asp-validation-for="NewAddress.State" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="NewAddress.PostalCode" class="form-label small fw-semibold text-muted">Postal Code</label>
+                    <input asp-for="NewAddress.PostalCode" class="form-control" />
+                    <span asp-validation-for="NewAddress.PostalCode" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="NewAddress.Country" class="form-label small fw-semibold text-muted">Country</label>
+                    <input asp-for="NewAddress.Country" class="form-control" />
+                    <span asp-validation-for="NewAddress.Country" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                    <div class="form-check mb-2">
+                        <input asp-for="SaveNewAddress" class="form-check-input" />
+                        <label asp-for="SaveNewAddress" class="form-check-label fw-semibold text-muted small">Save address to profile</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100 py-3 mt-4">Place Order &amp; Pay</button>
+        </form>
+    </div>
+
+    <!-- Right Column: Sticky Summary -->
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm p-4 sticky-top checkout-summary" style="top: 6rem; z-index: 100;">
+            <h2 class="h5 fw-bold mb-4">Order Summary</h2>
+            
+            <div class="checkout-items-list mb-3" style="max-height: 280px; overflow-y: auto;">
+                @foreach (var item in Model.Items)
+                {
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-3 pb-3 border-bottom" style="border-bottom: 1px solid var(--border-color) !important;">
+                        <div>
+                            <div class="fw-bold text-dark text-sm">@item.Name</div>
+                            <div class="text-muted small">Qty @item.Quantity</div>
+                        </div>
+                        <span class="fw-semibold text-dark">Rs @item.LineTotal.ToString("0.00")</span>
+                    </div>
+                }
+            </div>
+            
+            <div class="d-flex justify-content-between mb-2 text-muted small">
+                <span>Subtotal</span>
+                <span class="text-dark">Rs @Model.Subtotal.ToString("0.00")</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2 text-muted small">
+                <span>Delivery</span>
+                <span class="text-dark text-success fw-semibold">Rs @Model.DeliveryFee.ToString("0.00")</span>
+            </div>
+            
+            <hr class="my-3" style="border-top: 1px solid var(--border-color);" />
+            
+            <div class="d-flex justify-content-between align-items-center fw-bold fs-5">
+                <span class="text-dark">Total</span>
+                <span style="color: var(--primary); font-weight: 700;">Rs @Model.Total.ToString("0.00")</span>
+            </div>
+            
+            <div class="mt-4 p-3 bg-light rounded-3 text-center small text-muted">
+                🔒 Safe & Secure checkout transaction.
+            </div>
+        </div>
+    </div>
+</div>

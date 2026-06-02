@@ -1,0 +1,91 @@
+## ──────────────────────────────────────────────────────────
+##  .gitignore  —  FoodOnline ASP.NET Core / C# Project
+## ──────────────────────────────────────────────────────────
+
+# ── Build outputs ──────────────────────────────────────────
+[Bb]in/
+[Oo]bj/
+out/
+
+# ── .NET runtime & SDK ────────────────────────────────────
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.dotnet/
+
+# ── NuGet ─────────────────────────────────────────────────
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+!**/[Pp]ackages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ── Rider / JetBrains ─────────────────────────────────────
+.idea/
+*.sln.iml
+
+# ── Visual Studio Code ────────────────────────────────────
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ── macOS ─────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ── Windows ───────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ── ASP.NET Secrets & Config ──────────────────────────────
+# appsettings.json contains the real DB password — keep it out of git
+FoodOnline/appsettings.json
+FoodOnline/appsettings.Development.json
+secrets.json
+**/secrets.json
+
+# ── SQLite database files (auto-generated at runtime) ─────
+*.db
+*.db-shm
+*.db-wal
+
+# ── Logs ──────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Test results ──────────────────────────────────────────
+TestResults/
+[Tt]est[Rr]esult*/
+*.trx
+*.coveragexml
+coverage/
+
+# ── Publish output ────────────────────────────────────────
+publish/
+**/publish/
+
+# ── Temporary files ───────────────────────────────────────
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*~
+
+# ── Environment files ─────────────────────────────────────
+.env
+.env.*
+!.env.example
